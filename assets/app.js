@@ -98,7 +98,7 @@ const KA_LEVEL_TEXT = [
   { name: "Applied", headline: "Knows how to apply",
     text: "The learner has detailed knowledge of the area's methods, standards, tools and procedures and of how they are used in realistic, familiar situations. They know how results are interpreted, what the expected patterns are and when something deviates from them, and how the usual approach is adapted to the context." },
   { name: "Advanced", headline: "Knows how to choose, adapt and improve",
-    text: "The learner has in-depth, critical and broad knowledge of the area: alternative approaches and their strengths and limitations, the underlying rationale, how the area connects to related areas and to organisational goals, and how it is evolving. The knowledge extends across multiple contexts and is sufficient to evaluate existing approaches, design new ones and advise others in complex, unfamiliar or changing situations. This level usually requires specialised study plus experience in the role." },
+    text: "The learner has in-depth, critical and broad knowledge of the area: alternative approaches and their strengths and limitations, the underlying rationale, how the area connects to related areas and to organisational goals, and how it is evolving. The knowledge extends across multiple contexts and is sufficient to evaluate existing approaches, design new ones and advise others in complex, unfamiliar or changing situations." },
 ];
 (function fillKnowledgeFeature() {
   const box = document.getElementById("feature-ka-levels");
