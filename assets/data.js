@@ -1,8 +1,8 @@
 window.ECSF_DATA = {
   "meta": {
     "title": "ECSF 2.0 Demo",
-    "date": "19/10/2026",
-    "source": "ECSF_RevisedTasks_Oct2026.xlsx, ECSF_SkillAreas_Oct2026.xlsx",
+    "date": "29/11/2026",
+    "source": "tasks.xlsx, skills.xlsx",
     "roleCount": 12,
     "skillAreaCount": 22
   },
@@ -12,7 +12,7 @@ window.ECSF_DATA = {
       "tasks": [
         {
           "id": "01",
-          "text": "Define the cybersecurity strategy and goals, policies and plans, aligned with business objectives, secure senior-management approval and oversee execution.",
+          "text": "Define the cybersecurity strategy, goals, policies and plans in alignment with business objectives, secure senior-management approval, and oversee their execution.",
           "skill": "S01"
         },
         {
@@ -32,7 +32,7 @@ window.ECSF_DATA = {
         },
         {
           "id": "05",
-          "text": "Oversee the establishment, implementation, maintenance and continual improvement of the procedures, plans and standards that underpin cyber resilience.",
+          "text": "Oversee the establishment, implementation, maintenance and continual improvement of the procedures, plans and standards that underpin the cybersecurity programme.",
           "skill": "S06"
         },
         {
@@ -42,7 +42,7 @@ window.ECSF_DATA = {
         },
         {
           "id": "07",
-          "text": "Notify, report and communicate cybersecurity incidents, risks and findings to relevant stakeholders (internal and external) as appropriate.",
+          "text": "Approve and communicate cybersecurity reporting on incidents, risks and findings to relevant stakeholders (internal and external) as appropriate.",
           "skill": "S15"
         },
         {
@@ -52,7 +52,7 @@ window.ECSF_DATA = {
         },
         {
           "id": "09",
-          "text": "Monitor advancements and emerging trends in the cybersecurity threat landscape",
+          "text": "Monitor advancements and emerging trends in the cybersecurity threat landscape.",
           "skill": "S07"
         },
         {
@@ -62,7 +62,7 @@ window.ECSF_DATA = {
         },
         {
           "id": "11",
-          "text": "Plan, secure and negotiate the cybersecurity budget, and allocate financial, human and technical resources",
+          "text": "Plan, secure and negotiate the cybersecurity budget, and allocate financial, human and technical resources.",
           "skill": "S20"
         },
         {
@@ -72,12 +72,12 @@ window.ECSF_DATA = {
         },
         {
           "id": "13",
-          "text": "Define and oversee supply chain security strategy",
+          "text": "Define and oversee the supply chain security strategy, including the software supply chain.",
           "skill": "S04"
         },
         {
           "id": "14",
-          "text": "Ensure the cybersecurity programme aligns with applicable legal, regulatory and contractual obligations, identifying and resolving compliance gaps",
+          "text": "Ensure the cybersecurity programme aligns with applicable legal, regulatory and contractual obligations, identifying and resolving compliance gaps.",
           "skill": "S03"
         },
         {
@@ -211,17 +211,17 @@ window.ECSF_DATA = {
         },
         {
           "id": "07",
-          "text": "Determine audit conclusions and develop and communicate audit reports to relevant stakeholders",
+          "text": "Determine audit conclusions and prepare and deliver audit reports to relevant stakeholders.",
           "skill": "S15"
         },
         {
           "id": "08",
-          "text": "Conduct audit follow-up activities to verify the implementation and effectiveness of corrective actions",
+          "text": "Conduct audit follow-up activities to verify the implementation and effectiveness of corrective actions.",
           "skill": "S05"
         },
         {
           "id": "09",
-          "text": "Communicate audit progress, findings and risk exposure to relevant stakeholders throughout the audit, tailoring communication to technical and non-technical audiences",
+          "text": "Communicate audit progress, findings and risk exposure to relevant stakeholders throughout the audit, tailoring communication to technical and non-technical audiences.",
           "skill": "S16"
         },
         {
@@ -231,12 +231,12 @@ window.ECSF_DATA = {
         },
         {
           "id": "11",
-          "text": "Monitor and review the effectiveness of the audit programme, procedures and implementation and identify risks, opportunities for improvement or good practices.",
+          "text": "Monitor and review the effectiveness of the audit programme, procedures and implementation, and identify risks, opportunities for improvement or good practices.",
           "skill": "S14"
         },
         {
           "id": "12",
-          "text": "Assess and classify audit findings by risk severity to inform prioritisation of remediation actions",
+          "text": "Assess and classify audit findings by risk severity to inform prioritisation of remediation actions.",
           "skill": "S02"
         }
       ],
@@ -294,7 +294,7 @@ window.ECSF_DATA = {
         {
           "id": "S22",
           "name": "AI Literacy & Secure AI Use",
-          "level": "L3"
+          "level": "L2"
         }
       ],
       "icon": "auditor",
@@ -356,7 +356,7 @@ window.ECSF_DATA = {
         },
         {
           "id": "09",
-          "text": "Ensure penetration testing is conducted within the bounds of legal authorisation, the agreed rules of engagement and applicable legal and regulatory requirements",
+          "text": "Ensure penetration testing is conducted within the bounds of legal authorisation, the agreed rules of engagement and applicable legal and regulatory requirements.",
           "skill": "S03"
         }
       ],
@@ -389,7 +389,7 @@ window.ECSF_DATA = {
         {
           "id": "S22",
           "name": "AI Literacy & Secure AI Use",
-          "level": "L3"
+          "level": "L2"
         }
       ],
       "icon": "pentester",
@@ -412,12 +412,12 @@ window.ECSF_DATA = {
       "tasks": [
         {
           "id": "01",
-          "text": "Develop, implement, maintain, assess and continuously improve the Incident Response Plan, incident-handling procedures and playbooks",
+          "text": "Develop, implement, maintain, assess and continuously improve the Incident Response Plan, incident-handling procedures and playbooks.",
           "skill": "S06"
         },
         {
           "id": "02",
-          "text": "Identify, triage and analyse cybersecurity incidents, determining scope, severity and business impact, using threat intelligence to identify indicators of compromise and attacker TTPs.",
+          "text": "Identify, triage and analyse cybersecurity incidents, determining scope, severity and business impact, using threat intelligence to identify indicators of compromise and attacker tactics, techniques and procedures (TTPs).",
           "skill": "S08"
         },
         {
@@ -432,12 +432,12 @@ window.ECSF_DATA = {
         },
         {
           "id": "05",
-          "text": "Collect and analyse digital evidence to support incident investigation and response",
+          "text": "Collect and analyse digital evidence to support incident investigation and response.",
           "skill": "S12"
         },
         {
           "id": "06",
-          "text": "Evaluate the effectiveness of the response actions and the cybersecurity controls involved in each incident, feeding lessons learned back into incident response procedures",
+          "text": "Evaluate the effectiveness of the response actions and the cybersecurity controls involved in each incident, feeding lessons learned back into incident response procedures.",
           "skill": "S14"
         },
         {
@@ -447,7 +447,7 @@ window.ECSF_DATA = {
         },
         {
           "id": "08",
-          "text": "Coordinate with incident response teams, security operations centres and other affected functions to align containment, remediation and recovery actions",
+          "text": "Coordinate with incident response teams, security operations centres and other affected functions to align containment, remediation and recovery actions.",
           "skill": "S17"
         },
         {
@@ -457,7 +457,7 @@ window.ECSF_DATA = {
         },
         {
           "id": "10",
-          "text": "Communicate incident status, impact and remediation progress to affected stakeholders throughout the response process, translating technical detail into business impact",
+          "text": "Communicate incident status, impact and remediation progress to affected stakeholders throughout the response process, translating technical detail into terms that convey business impact.",
           "skill": "S16"
         }
       ],
@@ -545,12 +545,12 @@ window.ECSF_DATA = {
         },
         {
           "id": "04",
-          "text": "Present and communicate security architecture designs and requirements to relevant stakeholders to ensure their effective implementation",
+          "text": "Present and communicate security architecture designs and requirements to relevant stakeholders to ensure their effective implementation.",
           "skill": "S16"
         },
         {
           "id": "05",
-          "text": "Define and guide the implementation of secure architecture requirements throughout the development lifecycle of systems, services and products.",
+          "text": "Define and guide the implementation of secure-by-design architecture requirements throughout the development lifecycle of systems, services and products.",
           "skill": "S10"
         },
         {
@@ -641,12 +641,12 @@ window.ECSF_DATA = {
       "tasks": [
         {
           "id": "01",
-          "text": "Provide legal advice and guidance on cybersecurity-related laws, regulations and standards, including legal and regulatory input into cybersecurity strategy, policies and procedures.",
+          "text": "Provide legal advice and guidance on cybersecurity-related laws, regulations and standards, including input into cybersecurity strategy, policies and procedures.",
           "skill": "S03"
         },
         {
           "id": "02",
-          "text": "Monitor applicable and emerging legal, regulatory and contractual obligations, assess their impact, and identify, document and advise on the alignment required, including through privacy impact assessments.",
+          "text": "Monitor applicable and emerging legal, regulatory and contractual obligations, assess their impact, and identify, document and advise on the changes required to maintain alignment, including through privacy impact assessments.",
           "skill": "S03"
         },
         {
@@ -656,22 +656,22 @@ window.ECSF_DATA = {
         },
         {
           "id": "04",
-          "text": "Enforce and advocate the data privacy and protection programme.",
+          "text": "Enforce and advocate for the data privacy and protection programme.",
           "skill": "S03"
         },
         {
           "id": "05",
-          "text": "Manage data subject rights requests, ensure relevant parties are informed of their data protection rights and obligations, and maintain records of data processing activities, as required by applicable data protection legislation.",
+          "text": "Manage data subject rights requests, ensure relevant parties are informed of their data protection rights and obligations, and maintain records of processing activities, as required by applicable data protection requirements.",
           "skill": "S03"
         },
         {
           "id": "06",
-          "text": "Act as a key contact point to handle cybersecurity-related legal queries and complaints",
+          "text": "Act as a key contact point to handle cybersecurity-related legal queries and complaints.",
           "skill": "S03"
         },
         {
           "id": "07",
-          "text": "Monitor cybersecurity and privacy compliance testing and audit activities, tracking their execution, outcomes and alignment with legal and regulatory requirements",
+          "text": "Monitor cybersecurity and privacy compliance testing and audit activities, tracking their execution, outcomes and alignment with legal and regulatory requirements.",
           "skill": "S03"
         },
         {
@@ -686,7 +686,7 @@ window.ECSF_DATA = {
         },
         {
           "id": "10",
-          "text": "Manage the legal aspects of cybersecurity responsibilities and third-party relations, and ensure supplier compliance with relevant cybersecurity standards and regulations through audits and contractual controls",
+          "text": "Manage the legal aspects of third-party and supplier relationships, and ensure supplier compliance with relevant cybersecurity standards and regulations through audits and contractual controls.",
           "skill": "S04"
         },
         {
@@ -696,7 +696,7 @@ window.ECSF_DATA = {
         },
         {
           "id": "12",
-          "text": "Assess and prioritise identified legal and compliance gaps by risk exposure and severity to inform remediation and reporting",
+          "text": "Assess and prioritise identified legal and compliance gaps by risk exposure and severity to inform remediation and reporting.",
           "skill": "S02"
         },
         {
@@ -772,7 +772,7 @@ window.ECSF_DATA = {
       "tasks": [
         {
           "id": "01",
-          "text": "Identify, acquire, recover and extract digital evidence, and examine it to identify artefacts relevant to the investigation.",
+          "text": "Identify, acquire, recover and extract digital evidence, and examine it to determine the artefacts relevant to the investigation.",
           "skill": "S12"
         },
         {
@@ -822,7 +822,7 @@ window.ECSF_DATA = {
         },
         {
           "id": "11",
-          "text": "Ensure digital forensics investigations are conducted in accordance with applicable legal, regulatory and jurisdictional requirements, including authorisation, privacy and data protection obligations",
+          "text": "Ensure digital forensics investigations are conducted in accordance with applicable legal, regulatory and jurisdictional requirements, including authorisation, privacy and data protection obligations.",
           "skill": "S03"
         }
       ],
@@ -860,7 +860,7 @@ window.ECSF_DATA = {
         {
           "id": "S22",
           "name": "AI Literacy & Secure AI Use",
-          "level": "L3"
+          "level": "L2"
         }
       ],
       "icon": "forensics-analyst",
@@ -883,12 +883,12 @@ window.ECSF_DATA = {
         },
         {
           "id": "02",
-          "text": "Translate business requirements into threat intelligence requirements, and refine them based on stakeholder feedback",
+          "text": "Translate business requirements into threat intelligence requirements, and refine them based on stakeholder feedback.",
           "skill": "S07"
         },
         {
           "id": "03",
-          "text": "Collect and process threat data from diverse sources to support intelligence analysis and production",
+          "text": "Collect and process threat data from diverse sources to support intelligence analysis and production.",
           "skill": "S07"
         },
         {
@@ -898,22 +898,22 @@ window.ECSF_DATA = {
         },
         {
           "id": "05",
-          "text": "Identify, monitor and assess the Tactics, Techniques and Procedures (TTPs) used by cyber threat actors",
+          "text": "Identify, monitor and assess the Tactics, Techniques and Procedures (TTPs) used by cyber threat actors.",
           "skill": "S07"
         },
         {
           "id": "06",
-          "text": "Produce actionable reports based on threat intelligence information",
+          "text": "Produce actionable reports based on threat intelligence.",
           "skill": "S15"
         },
         {
           "id": "07",
-          "text": "Work with security operations, incident response, risk management and other relevant teams to develop mitigation plans at tactical, operational and strategic level, using threat intelligence to support threat modelling, risk mitigation and threat hunting.",
+          "text": "Work with security operations, incident response, risk management and other relevant teams to develop mitigation plans at tactical, operational and strategic levels, using threat intelligence to support threat modelling, risk mitigation and threat hunting.",
           "skill": "S17"
         },
         {
           "id": "08",
-          "text": "Articulate and communicate threat intelligence effectively to technical and non-technical stakeholders, conveying risk exposure and its business consequences",
+          "text": "Articulate and communicate threat intelligence effectively to technical and non-technical stakeholders, conveying risk exposure and its business consequences.",
           "skill": "S16"
         }
       ],
@@ -973,17 +973,17 @@ window.ECSF_DATA = {
         },
         {
           "id": "03",
-          "text": "Develop and test innovative cybersecurity solutions by selecting and applying appropriate frameworks, methods, standards, tools and protocols, including conducting experiments and developing proofs of concept, pilots and prototypes.",
+          "text": "Develop and test innovative cybersecurity solutions by selecting and applying appropriate frameworks, methods, standards, tools and protocols, including conducting experiments and developing proofs of concept, pilots and prototypes that may support subsequent product development.",
           "skill": "S13"
         },
         {
           "id": "04",
-          "text": "Identify emerging cybersecurity challenges and research opportunities, and contribute to the development of innovative cybersecurity concepts, services and solutions.",
+          "text": "Identify emerging cybersecurity challenges, industry and market needs, and research opportunities, and contribute to the development of innovative cybersecurity concepts, services and solutions.",
           "skill": "S13"
         },
         {
           "id": "05",
-          "text": "Contribute to cybersecurity capacity building by sharing research findings, and supporting knowledge transfer.",
+          "text": "Contribute to cybersecurity capacity building by sharing research findings and supporting knowledge transfer.",
           "skill": "S18"
         },
         {
@@ -1003,7 +1003,7 @@ window.ECSF_DATA = {
         },
         {
           "id": "09",
-          "text": "Coordinate the transition of validated research outcomes, prototypes and innovative solutions into operational use, working with relevant technical and business functions.",
+          "text": "Coordinate the transition of validated research outcomes, prototypes and innovative solutions into operational use and potential commercial applications, working with relevant technical, business and industry stakeholders.",
           "skill": "S17"
         }
       ],
@@ -1073,7 +1073,7 @@ window.ECSF_DATA = {
         },
         {
           "id": "04",
-          "text": "Maintain and upgrade systems, services and products, including applying patches and implementing cybersecurity changes to remediate identified vulnerabilities and security issues, in accordance with applicable procedures and risk assessment results.",
+          "text": "Maintain and upgrade systems, services and products, including evaluating security advisories, applying patches and implementing cybersecurity changes to remediate identified vulnerabilities and security issues, in accordance with applicable procedures and risk assessment results.",
           "skill": "S09"
         },
         {
@@ -1083,7 +1083,7 @@ window.ECSF_DATA = {
         },
         {
           "id": "06",
-          "text": "Document, maintain and update cybersecurity-related operational documentation, configurations and procedures.",
+          "text": "Create, maintain and update cybersecurity-related operational documentation, configurations and procedures.",
           "skill": "S06"
         },
         {
@@ -1098,7 +1098,7 @@ window.ECSF_DATA = {
         },
         {
           "id": "09",
-          "text": "Monitor implemented cybersecurity controls and systems, and support the collection and maintenance of security logs to identify operational security issues and support continuous improvement.",
+          "text": "Monitor implemented cybersecurity controls and systems, and support the collection and maintenance of security logs to identify operational security issues and drive continuous improvement.",
           "skill": "S14"
         },
         {
@@ -1190,7 +1190,7 @@ window.ECSF_DATA = {
         },
         {
           "id": "05",
-          "text": "Support the design and delivery of cybersecurity simulations, virtual labs, cyber ranges and other practical learning environments.",
+          "text": "Design, organise and deliver cybersecurity simulations, virtual labs, cyber ranges and other practical learning environments.",
           "skill": "S19"
         },
         {
@@ -1262,7 +1262,7 @@ window.ECSF_DATA = {
         },
         {
           "id": "04",
-          "text": "Identify, assess and monitor cybersecurity risks arising from suppliers, service providers and third parties, including supply-chain dependencies, and recommend risk treatment and the security requirements to include in contracts.",
+          "text": "Identify, assess and monitor cybersecurity risks arising from suppliers, service providers and third parties, including supply-chain and software dependencies, and recommend risk treatment and the security requirements to include in contracts.",
           "skill": "S04"
         },
         {
@@ -1364,11 +1364,11 @@ window.ECSF_DATA = {
       "levels": {
         "L1": {
           "name": "Foundational",
-          "description": "Contributes to strategy development work under direction, helping draft inputs for a specific domain strategy."
+          "description": "Contributes to strategy development work under direction, helping draft inputs for a specific domain strategy or policy."
         },
         "L2": {
           "name": "Practitioner",
-          "description": "Independently drafts sections of a domain-specific strategy for review by a more senior owner."
+          "description": "Independently drafts sections of a domain-specific strategy and policy direction for review by a more senior owner."
         },
         "L3": {
           "name": "Advanced",
@@ -1376,14 +1376,14 @@ window.ECSF_DATA = {
         },
         "L4": {
           "name": "Strategic / Expert",
-          "description": "Defines and secures senior management approval for, and oversees execution of the overall cybersecurity strategy, goals, policies and plans, and supervises the continual improvement of the cybersecurity management systems through which the cybersecurity strategy is governed."
+          "description": "Defines the overall cybersecurity strategy, goals, policies and plans, secures senior-management approval, and oversees their execution and the continual improvement of the cybersecurity management system."
         }
       }
     },
     {
       "id": "S02",
       "name": "Risk Management",
-      "description": "Identifying, assessing, treating and monitoring cybersecurity risks.",
+      "description": "Identifying, assessing, treating, monitoring and communicating cybersecurity risks.",
       "levels": {
         "L1": {
           "name": "Foundational",
@@ -1391,7 +1391,7 @@ window.ECSF_DATA = {
         },
         "L2": {
           "name": "Practitioner",
-          "description": "Independently identifies and assesses cybersecurity threats and vulnerabilities for a defined system, design or scope."
+          "description": "Independently identifies and assesses cybersecurity threats, vulnerabilities and the resulting risks for a defined system, design or scope."
         },
         "L3": {
           "name": "Advanced",
@@ -1399,14 +1399,14 @@ window.ECSF_DATA = {
         },
         "L4": {
           "name": "Strategic / Expert",
-          "description": "Owns the risk management practice at enterprise level. Sets the cybersecurity risk assessment methodology and criteria used, or presents the resulting risk exposure to senior management to secure formal approval of the risk appetite and tolerance."
+          "description": "Owns the risk management practice at enterprise level. Establishes the cybersecurity risk management process, including the risk assessment methodology and criteria, and presents the resulting risk exposure to senior management to secure formal approval of the risk appetite and tolerance."
         }
       }
     },
     {
       "id": "S03",
       "name": "Legal, Regulatory & Compliance",
-      "description": "Monitoring, interpreting and applying cybersecurity laws, regulations and standards, and managing privacy and data-protection obligations.",
+      "description": "Monitoring, interpreting and applying cybersecurity laws, regulations, standards and contractual requirements, and managing privacy and data-protection obligations.",
       "levels": {
         "L1": {
           "name": "Foundational",
@@ -1414,7 +1414,7 @@ window.ECSF_DATA = {
         },
         "L2": {
           "name": "Practitioner",
-          "description": "Identifies and documents compliance gaps for a defined process or system."
+          "description": "Independently assesses a defined process or system against applicable requirements and documents compliance gaps."
         },
         "L3": {
           "name": "Advanced",
@@ -1422,14 +1422,14 @@ window.ECSF_DATA = {
         },
         "L4": {
           "name": "Strategic / Expert",
-          "description": "Acts as the authority on cybersecurity and data-protection law, anticipates legal and regulatory developments and assesses their impact, provides the legal advice and interpretation that shapes the cybersecurity strategy, policies and procedures, and owns and enforces the data-privacy and protection programme."
+          "description": "Acts as the authority on cybersecurity and data protection-related legal, regulatory, contractual and standards-based requirements, anticipates legal and regulatory developments and assesses their impact, provides the legal advice and interpretation that shapes the cybersecurity strategy, policies and procedures, and owns and enforces the data-privacy and protection programme."
         }
       }
     },
     {
       "id": "S04",
       "name": "Supply Chain & Third-Party Security",
-      "description": "Assessing, managing and monitoring cybersecurity risk from suppliers and third parties, including security requirements, contractual controls and ongoing relationship management.",
+      "description": "Assessing, managing and monitoring cybersecurity risk across the supply chain, including suppliers, third parties and supplied software and its dependencies.",
       "levels": {
         "L1": {
           "name": "Foundational",
@@ -1437,38 +1437,38 @@ window.ECSF_DATA = {
         },
         "L2": {
           "name": "Practitioner",
-          "description": "Independently reviews a specific supplier's or partner's security posture and contractual terms as part of onboarding or renewal."
+          "description": "Independently reviews a specific supplier's or third party's security posture against contractual and legal cybersecurity requirements."
         },
         "L3": {
           "name": "Advanced",
-          "description": "Manages third-party cyber risk across the supplier portfolio, evaluates suppliers by criticality, assesses and monitors their security posture, and ensures they comply with security and regulatory requirements through contractual controls and audits."
+          "description": "Manages third-party cyber risk across the supplier portfolio and the wider supply chain, including software dependencies, evaluates suppliers by criticality, assesses and monitors their security posture, and ensures they comply with security and regulatory requirements through contractual controls and audits."
         },
         "L4": {
           "name": "Strategic / Expert",
-          "description": "Defines and oversees the supply chain security strategy, setting the requirements for how third-party cyber risk is identified and managed."
+          "description": "Defines and oversees the supply chain security strategy, setting the requirements for how third-party and supply chain cyber risk is identified and managed."
         }
       }
     },
     {
       "id": "S05",
       "name": "Audit & Assurance",
-      "description": "Planning and conducting cybersecurity audits to evaluate controls and their conformity and compliance with applicable requirements.",
+      "description": "Planning and conducting cybersecurity audits and assurance assessments to evaluate controls and their conformity and compliance with applicable requirements.",
       "levels": {
         "L1": {
           "name": "Foundational",
-          "description": "Gathers evidence and executes individual test steps within an audit under the supervision of a lead auditor."
+          "description": "Obtains evidence and executes individual audit steps within an audit under the supervision of a lead auditor."
         },
         "L2": {
           "name": "Practitioner",
-          "description": "Conducts audit activities using suitable auditing methods for a defined audit objective, scope and criteria."
+          "description": "Conducts audit activities, including audit follow-up, using suitable auditing methods for a defined audit objective, scope and criteria."
         },
         "L3": {
           "name": "Advanced",
-          "description": "Develops the audit plan and working documents, and defines audit scope, objectives and criteria based on the risk profile of the target environment."
+          "description": "Leads individual audits end to end: develops the audit plan and working documents, defines scope, objectives and criteria, directs the audit team, evaluates evidence against the audit criteria and reports the audit conclusions."
         },
         "L4": {
           "name": "Strategic / Expert",
-          "description": "Directs audits end to end, from planning through to the follow-up that verifies corrective actions have been implemented and are effective, and sets the audit approach that other auditors apply."
+          "description": "Directs the audit programme: monitors and evaluates its effectiveness and the audit methods used, sets the audit approach and methods that other auditors apply, and drives improvements to the programme."
         }
       }
     },
@@ -1483,49 +1483,49 @@ window.ECSF_DATA = {
         },
         "L2": {
           "name": "Practitioner",
-          "description": "Independently writes a procedure or work instruction for a specific, well-defined process, under the guidance of a more senior owner."
+          "description": "Independently writes and maintains a procedure or work instruction for a specific, well-defined process, in line with established policy and standards."
         },
         "L3": {
           "name": "Advanced",
-          "description": "Produces and owns the procedures, requirements and technical standards for an entire cybersecurity area."
+          "description": "Produces and owns the procedures, requirements and technical standards for an entire cybersecurity area, aligned with the applicable policies and strategy."
         },
         "L4": {
           "name": "Strategic / Expert",
-          "description": "Oversees and sets the direction for procedures and standards across every discipline, ensuring they're coherent as a whole rather than each domain working in isolation."
+          "description": "Oversees and sets the direction for procedures and standards across the entity, ensuring they're coherent as a whole rather than each domain working in isolation."
         }
       }
     },
     {
       "id": "S07",
       "name": "Threat Intelligence & Analysis",
-      "description": "Collecting, analysing and disseminating cyber threat intelligence to support decision-making.",
+      "description": "Collecting, processing, analysing and disseminating cyber threat intelligence to support decision-making.",
       "levels": {
         "L1": {
           "name": "Foundational",
-          "description": "Monitors advancements and emerging trends in the cybersecurity threat landscape."
+          "description": "Monitors established sources of threat information to keep up with advancements and emerging trends in the cybersecurity threat landscape, and flags relevant changes."
         },
         "L2": {
           "name": "Practitioner",
-          "description": "Collects and processes threat data from various sources and produces threat intelligence for a defined requirement"
+          "description": "Collects and processes threat data from various sources, assesses their reliability, and produces threat intelligence for a defined requirement."
         },
         "L3": {
           "name": "Advanced",
-          "description": "Identifies, monitors and assesses the threat actors and TTPs across multiple intelligence requirements, producing actionable threat intelligence and tactical and operational mitigation advice."
+          "description": "Identifies, monitors and assesses threat actors and TTPs across multiple intelligence requirements, producing and disseminating actionable threat intelligence and tactical and operational mitigation advice."
         },
         "L4": {
           "name": "Strategic / Expert",
-          "description": "Owns the threat intelligence procedure, sets threat intelligence requirements and priorities with the business, advises on mitigation at the strategic level, and integrates threat intelligence into threat modelling, risk management and threat hunting."
+          "description": "Owns the threat intelligence process, sets threat intelligence requirements and priorities with the business, advises on mitigation at the strategic level, and integrates threat intelligence into threat modelling, risk management and threat hunting."
         }
       }
     },
     {
       "id": "S08",
       "name": "Incident Response",
-      "description": "Planning for, detecting, analysing, containing and recovering from cybersecurity incidents",
+      "description": "Planning for, identifying, analysing, containing and recovering from cybersecurity incidents.",
       "levels": {
         "L1": {
           "name": "Foundational",
-          "description": "Participates in incident investigation and remediation activities as part of a wider response team, following defined runbooks."
+          "description": "Participates in incident investigation and remediation activities as part of a wider response team, following defined playbooks or procedures."
         },
         "L2": {
           "name": "Practitioner",
@@ -1533,18 +1533,18 @@ window.ECSF_DATA = {
         },
         "L3": {
           "name": "Advanced",
-          "description": "Owns the technical response to complex incidents end to end as technical lead, directs analysis, containment, eradication and recovery across responders and contributing teams, sets technical priorities and sequencing, interprets incomplete or ambiguous data to determine root cause, impact and attack vector, makes high-impact technical decisions under uncertainty, and synthesises findings across related incidents."
+          "description": "Handles complex and severe incidents end to end, including those escalated by others, and coordinates the responders involved."
         },
         "L4": {
           "name": "Strategic / Expert",
-          "description": "Sets the direction that incident responders operate within, along one of two paths.\nExpert path: acts as the senior technical incident-response authority, leading the response to the most complex or novel incidents, developing new incident-handling techniques where no playbook exists, and defining the methodology, playbooks and standards that others apply.\nManagement path: provides executive leadership for incident response during major cybersecurity incidents, directing strategic response decisions and advising senior management on risk, business impact and required actions, while day-to-day technical direction of the response sits with the incident-response function."
+          "description": "Sets the direction that incident responders operate within, along one of two paths.\nExpert path: acts as the senior technical incident-response authority, leading the response to the most complex or novel incidents, developing new incident-handling techniques where no playbook exists, and defining the methodology, playbooks and standards that others apply. \nManagement path: provides executive leadership for incident response during major cybersecurity incidents, directing strategic response decisions and advising senior management on risk, business impact and required actions, while day-to-day technical direction of the response sits with the incident-response function."
         }
       }
     },
     {
       "id": "S09",
       "name": "Cybersecurity Controls & Operations",
-      "description": "Deploying, configuring and operating cybersecurity solutions and controls, including identifying, assessing and remediating vulnerabilities.",
+      "description": "Deploying, configuring, maintaining and operating cybersecurity solutions and controls, including identifying, assessing and remediating vulnerabilities.",
       "levels": {
         "L1": {
           "name": "Foundational",
@@ -1552,11 +1552,11 @@ window.ECSF_DATA = {
         },
         "L2": {
           "name": "Practitioner",
-          "description": "Independently handles a defined set of systems or vulnerabilities, configures and maintains systems against a given standard, assesses, remediates or coordinates the handling of identified and reported vulnerabilities."
+          "description": "Independently configures and maintains a defined set of systems against a given standard, and assesses, remediates or coordinates the remediation of identified and reported vulnerabilities, verifying that remediation is effective."
         },
         "L3": {
           "name": "Advanced",
-          "description": "Owns the operational security of the  systems, services and products end to end, remediating cybersecurity issues independently without needing to escalate."
+          "description": "Owns the operational security of a defined set of systems, services and products end to end, sets the operating approach and priorities, and resolves complex cybersecurity issues independently."
         },
         "L4": {
           "name": "Strategic / Expert",
@@ -1567,7 +1567,7 @@ window.ECSF_DATA = {
     {
       "id": "S10",
       "name": "Architecture & Engineering",
-      "description": "Designing secure architectures that meet business and cybersecurity requirements.",
+      "description": "Designing secure architectures for systems, services and products, applying secure-by-design principles to meet business and cybersecurity requirements.",
       "levels": {
         "L1": {
           "name": "Foundational",
@@ -1575,30 +1575,30 @@ window.ECSF_DATA = {
         },
         "L2": {
           "name": "Practitioner",
-          "description": "Reviews individual designs against security requirements and develops and maintains architecture documentation and technical specifications."
+          "description": "Proposes the initial cybersecurity architecture of an individual system based on identified requirements, reviews individual designs against security requirements, and develops and maintains architecture documentation and technical specifications."
         },
         "L3": {
           "name": "Advanced",
-          "description": "Defines and guides the implementation of secure architecture requirements throughout the development lifecycle of a defined set of systems, services and products."
+          "description": "Designs and owns the security architecture of a defined set of systems, services and products, defining and guiding the implementation of secure-by-design requirements throughout their development lifecycle."
         },
         "L4": {
           "name": "Strategic / Expert",
-          "description": "Designs and proposes cybersecurity architectures aligned with the cybersecurity strategy, based on business context, stakeholder needs and risk drivers, assesses architectures and implemented solutions against requirements, and defines the transition path from current to target architecture, prioritising the work to close identified gaps."
+          "description": "Sets the cybersecurity architecture direction across the entity: designs architectures aligned with the cybersecurity strategy and risk drivers, assesses architectures and implemented solutions against requirements, and governs the transition from current to target architecture."
         }
       }
     },
     {
       "id": "S11",
       "name": "Offensive Security & Ethical Hacking",
-      "description": "Simulating adversarial attacks to identify and demonstrate exploitable vulnerabilities.",
+      "description": "Simulating authorised adversarial attacks to identify and demonstrate exploitable vulnerabilities.",
       "levels": {
         "L1": {
           "name": "Foundational",
-          "description": "Runs reconnaissance tools and vulnerability scanners under guidance."
+          "description": "Runs reconnaissance tools and vulnerability scanners under guidance, within an authorised scope."
         },
         "L2": {
           "name": "Practitioner",
-          "description": "Independently conducts reconnaissance and information gathering to map the attack surface, and tests systems against standard methodologies within a defined scope."
+          "description": "Independently conducts reconnaissance and information gathering to map the attack surface, and tests systems against standard methodologies within a defined scope and following agreed rules of engagement."
         },
         "L3": {
           "name": "Advanced",
@@ -1606,7 +1606,7 @@ window.ECSF_DATA = {
         },
         "L4": {
           "name": "Strategic / Expert",
-          "description": "Identifies previously unknown attack vectors and demonstrates exploitation of technical vulnerabilities across complex systems, products, services and operations."
+          "description": "Sets the direction that offensive security work operates within, along one of two paths.\nExpert path: acts as the recognised authority for adversarial testing, identifying previously unknown attack vectors across complex systems, products, services and operations, and developing the techniques and methodologies that others apply.\nManagement path: leads offensive security teams or programmes, setting the methodology, quality standards and rules of engagement that testers work within, and advising management on the resulting exposure."
         }
       }
     },
@@ -1617,7 +1617,7 @@ window.ECSF_DATA = {
       "levels": {
         "L1": {
           "name": "Foundational",
-          "description": "Collects evidence following a documented procedure, under supervision."
+          "description": "Collects and preserves evidence following a documented procedure, under supervision."
         },
         "L2": {
           "name": "Practitioner",
@@ -1625,7 +1625,7 @@ window.ECSF_DATA = {
         },
         "L3": {
           "name": "Advanced",
-          "description": "Leads forensic investigations end to end, to a legally defensible standard, across complex, multi-system incidents, preserves and documents evidence, correlates it to reconstruct events and timelines, inspects environments for unauthorised activity, and identifies the weaknesses that contributed to them."
+          "description": "Leads forensic investigations end to end, to a legally defensible standard, across complex, multi-system incidents, preserves and documents evidence, correlates it to reconstruct events and timelines, inspects environments for evidence of unauthorised activity, and identifies the weaknesses that contributed to them."
         },
         "L4": {
           "name": "Strategic / Expert",
@@ -1636,11 +1636,11 @@ window.ECSF_DATA = {
     {
       "id": "S13",
       "name": "Research & Innovation",
-      "description": "Advancing cybersecurity knowledge and practice through research, experimentation and innovative solutions.",
+      "description": "Advancing cybersecurity knowledge and practice through research, experimentation and innovative solutions, and their transfer into practice.",
       "levels": {
         "L1": {
           "name": "Foundational",
-          "description": "Reproduces and validates existing public research or findings under supervision."
+          "description": "Reproduces, validates and documents existing public research or findings under supervision."
         },
         "L2": {
           "name": "Practitioner",
@@ -1648,11 +1648,11 @@ window.ECSF_DATA = {
         },
         "L3": {
           "name": "Advanced",
-          "description": "Leads a research project end to end, defines the research questions and approach, selects and applies frameworks, methods and tools, builds and tests proofs of concept, and synthesises results across studies."
+          "description": "Leads a research project end to end, defines the research questions and approach, selects and applies frameworks, methods and tools, builds and tests proofs of concept, ensures the validity and reproducibility of results, and synthesises results across studies, following applicable research ethics and responsible disclosure practices."
         },
         "L4": {
           "name": "Strategic / Expert",
-          "description": "Leads cybersecurity research programmes, produces work recognised as advancing the state of the art, and steers the translation of results into practice."
+          "description": "Leads cybersecurity research programmes, sets research priorities, produces work recognised as advancing the state of the art, and steers the translation of results into practice."
         }
       }
     },
@@ -1667,7 +1667,7 @@ window.ECSF_DATA = {
         },
         "L2": {
           "name": "Practitioner",
-          "description": "Reviews the outcome of a specific control, system or process against its intended objective, identifies issues, and applies corrective changes within established procedures."
+          "description": "Independently reviews the outcome of a specific control, system or process against its intended objective, identifies issues, and recommends or applies corrective action within established procedures."
         },
         "L3": {
           "name": "Advanced",
@@ -1690,7 +1690,7 @@ window.ECSF_DATA = {
         },
         "L2": {
           "name": "Practitioner",
-          "description": "Independently writes the complete report for a single case or engagement, ready for delivery without rework."
+          "description": "Independently writes the complete report for a single case or engagement, ready for delivery without rework, distinguishing established facts from assumptions and supporting each finding with evidence."
         },
         "L3": {
           "name": "Advanced",
@@ -1709,19 +1709,19 @@ window.ECSF_DATA = {
       "levels": {
         "L1": {
           "name": "Foundational",
-          "description": "Shares routine status updates within the immediate team"
+          "description": "Shares routine status updates within the immediate team."
         },
         "L2": {
           "name": "Practitioner",
-          "description": "Communicates the status, outcome or requirements of a specific piece of work directly to the stakeholders it affects"
+          "description": "Communicates the status, outcome or requirements of a specific piece of work directly to the stakeholders it affects."
         },
         "L3": {
           "name": "Advanced",
-          "description": "Communicates progress, findings and risk severity to stakeholders, translating technical detail and risk into terms a non-technical audience can act on"
+          "description": "Communicates progress, findings and risk severity to stakeholders, translating technical detail and risk into terms a non-technical audience can act on, and keeps communication clear, accurate and timely under pressure, including during incidents and crises."
         },
         "L4": {
           "name": "Strategic / Expert",
-          "description": "Acts as liaison on cybersecurity matters towards authorities, regulators and professional communities, sharing information with them directly and shaping the key messages communicated externally"
+          "description": "Acts as liaison on cybersecurity matters towards authorities, regulators and professional communities, sharing information with them directly and shaping the key messages communicated externally."
         }
       }
     },
@@ -1740,7 +1740,7 @@ window.ECSF_DATA = {
         },
         "L3": {
           "name": "Advanced",
-          "description": "Coordinates with multiple stakeholders and functions to help shape the direction of a specific cybersecurity project, initiative or action."
+          "description": "Coordinates with multiple stakeholders and functions to align their objectives and shape the direction of a specific cybersecurity project, initiative or action."
         },
         "L4": {
           "name": "Strategic / Expert",
@@ -1751,19 +1751,19 @@ window.ECSF_DATA = {
     {
       "id": "S18",
       "name": "Capacity Building",
-      "description": "Developing cybersecurity capacity in others, building cybersecurity awareness, identifying skill gaps, guiding professional development and mentoring.",
+      "description": "Developing cybersecurity capacity in others, building cybersecurity awareness and culture, identifying skill gaps, supporting knowledge transfer, guiding professional development and mentoring.",
       "levels": {
         "L1": {
           "name": "Foundational",
-          "description": "Helps run capacity-building activities designed by others under the direction of a more senior colleague"
+          "description": "Helps run capacity-building activities designed by others under the direction of a more senior colleague."
         },
         "L2": {
           "name": "Practitioner",
-          "description": "Independently contributes to specific capacity-building tasks, such as delivering a training session, mentoring a colleague or supporting knowledge transfer, within a defined project."
+          "description": "Independently contributes to specific capacity-building tasks, such as delivering a training session, mentoring a colleague, supporting knowledge transfer or contributing to a skills-gap assessment, within a defined project."
         },
         "L3": {
           "name": "Advanced",
-          "description": "Develops, proposes and communicates capacity-building initiatives for a specific domain or audience — e.g. staff-awareness training to achieve compliance and foster a cybersecurity culture, or guidance on professional development and certification pathways."
+          "description": "Develops, proposes and communicates capacity-building initiatives for a specific domain or audience, based on identified skill gaps and priorities — e.g. staff-awareness training to achieve compliance and foster a cybersecurity culture, or guidance on professional development and certification pathways."
         },
         "L4": {
           "name": "Strategic / Expert",
@@ -1774,7 +1774,7 @@ window.ECSF_DATA = {
     {
       "id": "S19",
       "name": "Training Design & Delivery",
-      "description": "Designing and building the technical training content itself.",
+      "description": "Designing, building and delivering cybersecurity training, education and awareness content and activities, including practical learning environments.",
       "levels": {
         "L1": {
           "name": "Foundational",
@@ -1786,7 +1786,7 @@ window.ECSF_DATA = {
         },
         "L3": {
           "name": "Advanced",
-          "description": "Owns the cybersecurity training curriculum for multiple audiences, designs, develops, organises and delivers awareness training, curricula, educational materials and activities, and supports the design and delivery of simulations, virtual labs and cyber ranges."
+          "description": "Owns the cybersecurity training curriculum for multiple audiences, designs, develops, organises and delivers awareness training, curricula, educational materials and activities, including simulations, virtual labs, cyber ranges and other practical learning environments."
         },
         "L4": {
           "name": "Strategic / Expert",
@@ -1813,26 +1813,26 @@ window.ECSF_DATA = {
         },
         "L4": {
           "name": "Strategic / Expert",
-          "description": "Plans, secures and negotiates the overall cybersecurity budget, allocates financial, human and technical resources across initiatives and priorities, and sets the multi-year investment and resourcing strategy"
+          "description": "Plans, secures and negotiates the overall cybersecurity budget, allocates financial, human and technical resources across initiatives and priorities, and sets the multi-year investment and resourcing strategy."
         }
       }
     },
     {
       "id": "S21",
       "name": "Cyber Resilience",
-      "description": "Ensuring critical services can withstand, respond to and recover from cybersecurity incidents, and integrating cybersecurity into business continuity, disaster recovery and crisis management arrangements.",
+      "description": "Ensuring critical services can withstand, respond to and recover from cybersecurity incidents, integrating cybersecurity into business continuity, disaster recovery and crisis management arrangements and testing them.",
       "levels": {
         "L1": {
           "name": "Foundational",
-          "description": "Executes defined backup, restore or recovery procedures and takes part in recovery tests, following established plans."
+          "description": "Follows established continuity and recovery procedures and takes part in recovery tests and exercises, as defined in existing plans."
         },
         "L2": {
           "name": "Practitioner",
-          "description": "Independently ensures or verifies the resilience of a specific system, service or incident response: implements, tests or assesses continuity and recovery measures against defined recovery objectives, or supports recovery decisions during an incident."
+          "description": "Independently implements, tests or assesses continuity and recovery measures for one defined system or service against established recovery objectives, and supports recovery decisions during an incident."
         },
         "L3": {
           "name": "Advanced",
-          "description": "Owns the cybersecurity dimension of resilience for a set of critical services: ensures that continuity and recovery planning reflects cybersecurity risks, and that services are designed and prepared to withstand and recover from cybersecurity incidents."
+          "description": "Owns the cybersecurity dimension of resilience for a set of critical services: ensures that continuity and recovery planning reflects cybersecurity risks and is regularly tested, and that services are designed and prepared to withstand and recover from cybersecurity incidents."
         },
         "L4": {
           "name": "Strategic / Expert",
@@ -1851,11 +1851,11 @@ window.ECSF_DATA = {
         },
         "L2": {
           "name": "Practitioner",
-          "description": "Applies AI tools safely and effectively within their own role, verifying AI-generated outputs before relying on them, recognising common failure modes, and can explain AI risks to non-technical audience."
+          "description": "Applies AI tools safely and effectively within their own role, verifying AI-generated outputs before relying on them, recognising common failure modes and unsafe or unauthorised AI use, and can explain AI risks to a non-technical audience."
         },
         "L3": {
           "name": "Advanced",
-          "description": "Advises others on safe and responsible AI use within a specific domain, contributes to AI-safety-aware policies, procedures or training content, and recognises when a situation needs escalation to AI governance, security or legal specialists."
+          "description": "Advises others on safe and responsible AI use within a specific domain, contributes to AI-related policies, procedures or training content, and recognises when a situation needs escalation to AI governance, security or legal specialists."
         },
         "L4": {
           "name": "Strategic / Expert",

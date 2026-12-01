@@ -1,7 +1,18 @@
+if (!window.ECSF_DATA) {
+  // data.js did not load: say so on the page instead of leaving it blank
+  document.addEventListener("DOMContentLoaded", () => {
+    const m = document.querySelector("main") || document.body;
+    m.insertAdjacentHTML("afterbegin",
+      '<div style="background:#fdecec;border:1px solid #f3b4b4;color:#7a1c1c;padding:16px 20px;border-radius:12px;margin:20px 0;font-size:15px">' +
+      '<strong>Could not load assets/data.js.</strong> Make sure the <code>assets</code> folder (with data.js, ka-data.js, app.js, styles.css and the icons) sits next to index.html.</div>');
+  });
+  throw new Error("ECSF: assets/data.js not loaded");
+}
 const DATA = window.ECSF_DATA;
 const ROLES = DATA.roles;
 const SKILLS = DATA.skills;
 const TRANSVERSAL = DATA.transversal || [];
+const KA = window.ECSF_KA || { levels: [], guide: { levels: [], dimensions: [] }, areas: [], baseline: [], profiles: {} };
 const isTransversal = (id) => TRANSVERSAL.includes(id);
 function transTag() { return `<span class="trans-tag" title="Transversal skill area: profile levels are set directly, not derived from tasks">transversal</span>`; }
 function highlight(text, q) {
@@ -32,6 +43,7 @@ function esc(str) {
 function roleSlug(role) { return slugify(role.name); }
 function findRole(slug) { return ROLES.find((r) => roleSlug(r) === slug); }
 function findSkill(id) { return SKILLS.find((s) => s.id.toLowerCase() === id.toLowerCase()); }
+function findKA(id) { return KA.areas.find((a) => a.id.toLowerCase() === String(id).toLowerCase()); }
 function levelClass(lvl) { return "l" + String(lvl).replace(/\D/g, ""); }
 
 const ROLE_CODE = {
@@ -49,7 +61,50 @@ const ROLE_CODE = {
   "Cybersecurity Risk Manager": "RM",
 };
 
+// ---------- knowledge-area helpers ----------
+const KA_LEVELS = KA.levels.length ? KA.levels : ["Basic", "Applied", "Advanced"];
+const kaLevelNum = (lvl) => KA_LEVELS.indexOf(lvl) + 1;          // Basic 1, Applied 2, Advanced 3
+const kaRank = (lvl) => KA_LEVELS.indexOf(lvl);               // 0 Basic, 1 Applied, 2 Advanced
+const kaNum = (id) => parseInt(String(id).replace(/\D/g, ""), 10);
+const KA_SORTED = KA.areas.slice().sort((x, y) => kaNum(x.id) - kaNum(y.id));
+// Notes shown on a knowledge area's page (not in the workbook)
+const KA_NOTES = {
+  K18: "K18 is sector-specific: it is required where profiles work with operational technology, IoT or embedded systems and is therefore not mapped to the generic profiles.",
+};
+function roleKAs(role) { return KA.profiles[role.name] || []; }
+function baselineOf(id) { const b = KA.baseline.find((x) => x.id === id); return b ? b.level : null; }
+// knowledge levels use the same L1-L3 badges and colours as skill-area levels
+function kaLevelTag(lvl) {
+  const n = kaLevelNum(lvl);
+  return `<span class="level l${n}" title="Level ${n}: ${esc(lvl)}">L${n}</span>`;
+}
+function baselineTag(lvl) {
+  return `<span class="trans-tag" title="Transversal knowledge area: every profile needs it at least at level ${kaLevelNum(lvl)} (${esc(lvl)})">transversal</span>`;
+}
+function wireInternalLinks(root) {
+  root.querySelectorAll("a[href^='#/']").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      go(a.getAttribute("href").replace(/^#\//, ""));
+    });
+  });
+}
+
 // ---------- static bits ----------
+// Knowledge level descriptions shown in Key Features (fixed here, not taken from the workbook)
+const KA_LEVEL_TEXT = [
+  { name: "Basic", headline: "Knows and understands",
+    text: "The learner knows the area's main concepts, terms and principles and understands them well enough to explain them in their own words, recognise them in everyday situations and relate them to their own work. They know where to find more information and when deeper expertise is needed." },
+  { name: "Applied", headline: "Knows how to apply",
+    text: "The learner has detailed knowledge of the area's methods, standards, tools and procedures and of how they are used in realistic, familiar situations. They know how results are interpreted, what the expected patterns are and when something deviates from them, and how the usual approach is adapted to the context." },
+  { name: "Advanced", headline: "Knows how to choose, adapt and improve",
+    text: "The learner has in-depth, critical and broad knowledge of the area: alternative approaches and their strengths and limitations, the underlying rationale, how the area connects to related areas and to organisational goals, and how it is evolving. The knowledge extends across multiple contexts and is sufficient to evaluate existing approaches, design new ones and advise others in complex, unfamiliar or changing situations. This level usually requires specialised study plus experience in the role." },
+];
+(function fillKnowledgeFeature() {
+  const box = document.getElementById("feature-ka-levels");
+  if (box) box.innerHTML = KA_LEVEL_TEXT.map((l) => `
+    <div class="feature-level">${kaLevelTag(l.name)}<p><strong>${esc(l.name)}: ${esc(l.headline)}.</strong> ${esc(l.text)}</p></div>`).join("");
+})();
 document.getElementById("footer-meta").textContent =
   (DATA.meta.title ? DATA.meta.title + " · " : "") + (DATA.meta.date ? "Updated " + DATA.meta.date : "");
 
@@ -164,12 +219,115 @@ function renderRoleDetail(slug) {
       </div>`)
     .join("");
 
-  document.querySelectorAll("#role-detail-skills a").forEach((a) => {
-    a.addEventListener("click", (e) => {
-      e.preventDefault();
-      go(a.getAttribute("href").replace(/^#\//, ""));
-    });
+  wireInternalLinks(document.getElementById("role-detail-skills"));
+  renderRoleKAs(role);
+}
+
+// ---------- render: role knowledge areas ----------
+function renderRoleKAs(role) {
+  const panel = document.getElementById("role-detail-ka-panel");
+  if (!panel) return;
+  // highest target level first (Advanced, Applied, Basic); each group in KA order
+  const mapped = roleKAs(role).slice().sort((x, y) => kaRank(y.level) - kaRank(x.level) || kaNum(x.id) - kaNum(y.id));
+  panel.style.display = mapped.length ? "" : "none";
+  const slug = roleSlug(role);
+  const el = document.getElementById("role-detail-kas");
+  el.innerHTML = mapped
+    .map((m) => {
+      const a = findKA(m.id);
+      return `
+      <div class="skill-map-row">
+        <a href="#/ka/${m.id.toLowerCase()}/from/${slug}">${esc(a ? a.name : m.id)}</a>
+        ${kaLevelTag(m.level)}
+      </div>`;
+    })
+    .join("");
+  wireInternalLinks(el);
+}
+
+// ---------- render: knowledge area list ----------
+function renderKAList(filter) {
+  const grid = document.getElementById("ka-list");
+  if (!grid) return;
+  const q = (filter || "").trim().toLowerCase();
+  const levelText = (a) => KA_LEVELS.map((L) => a.levels[L] ? a.levels[L].description + " " + a.levels[L].items.join(" ") : "").join(" ");
+  const items = KA_SORTED.filter((a) => !q || [a.id, a.name, a.definition, levelText(a)].join(" ").toLowerCase().includes(q));
+
+  if (items.length === 0) {
+    grid.innerHTML = `<div class="empty">No knowledge areas match “${esc(filter)}”.</div>`;
+    return;
+  }
+
+  grid.innerHTML = items
+    .map((a) => {
+      const b = baselineOf(a.id);
+      return `
+      <div class="skill-card ka-card" data-id="${a.id.toLowerCase()}">
+        <div class="skill-id">${esc(a.id)}${b ? " " + baselineTag(b) : ""}</div>
+        <h3>${esc(a.name)}</h3>
+        <p class="muted" style="font-size:15.5px;line-height:1.6;margin:0 0 12px;">${esc(a.definition)}</p>
+        <div class="mini-levels">${KA_LEVELS.map((L) => kaLevelTag(L)).join("")}</div>
+      </div>`;
+    })
+    .join("");
+
+  grid.querySelectorAll(".ka-card").forEach((card) => {
+    card.addEventListener("click", () => go("ka/" + card.dataset.id));
   });
+}
+
+// ---------- render: knowledge area detail ----------
+function renderKADetail(id, fromSlug) {
+  const a = findKA(id);
+  if (!a || !document.getElementById("view-ka-detail")) return go("kas");
+
+  const back = document.getElementById("ka-back");
+  const fromRole = fromSlug && findRole(fromSlug);
+  if (fromRole) {
+    back.innerHTML = `&larr; Back to ${esc(fromRole.name)}`;
+    back.onclick = () => go("role/" + fromSlug);
+  } else {
+    back.innerHTML = "&larr; Back to knowledge areas";
+    back.onclick = () => go("kas");
+  }
+
+  const b = baselineOf(a.id);
+  document.getElementById("ka-detail-eyebrow").innerHTML = esc(`${a.id} · Knowledge area`) + (b ? " " + baselineTag(b) : "");
+  document.getElementById("ka-detail-title").textContent = a.name;
+  document.getElementById("ka-detail-desc").textContent = a.definition;
+  const note = document.getElementById("ka-detail-baseline");
+  note.style.display = b ? "" : "none";
+  note.innerHTML = b ? `<strong>Transversal knowledge area.</strong> Every ECSF profile needs it at least at level ${kaLevelNum(b)} (${esc(b)}).` : "";
+
+  const extra = document.getElementById("ka-detail-note");
+  if (extra) { extra.style.display = KA_NOTES[a.id] ? "" : "none"; extra.textContent = KA_NOTES[a.id] || ""; }
+
+  document.getElementById("ka-detail-levels").innerHTML = KA_LEVELS
+    .map((L) => {
+      const lv = a.levels[L];
+      if (!lv) return "";
+      const g = KA.guide.levels.find((x) => x.name === L);
+      return `
+        <div class="level-row ka-level-row">
+          ${kaLevelTag(L)}
+          <div>
+            <h3>${esc(L)}${g ? " · " + esc(g.headline) : ""}</h3>
+            <p>${esc(lv.description)}</p>
+            ${lv.items.length ? `<h4 class="ki-head">Indicative knowledge items</h4><ul class="ki-bullets">${lv.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}
+          </div>
+        </div>`;
+    })
+    .join("");
+
+  const users = ROLES
+    .map((r) => ({ role: r, ref: roleKAs(r).find((m) => m.id === a.id) }))
+    .filter((x) => x.ref)
+    .sort((x, y) => kaRank(y.ref.level) - kaRank(x.ref.level));
+  const rolesEl = document.getElementById("ka-detail-roles");
+  rolesEl.innerHTML = users.length
+    ? users.map((x) => `<a class="tag" href="#/role/${roleSlug(x.role)}">${esc(x.role.name)} · L${kaLevelNum(x.ref.level)}</a>`).join("")
+    : `<p class="muted">${KA_NOTES[a.id] ? "Not mapped to the generic ECSF profiles (see the note above)." : "No ECSF profiles require this knowledge area."}</p>`;
+  wireInternalLinks(rolesEl);
 }
 
 // ---------- render: skill detail ----------
@@ -215,12 +373,7 @@ function renderSkillDetail(id) {
           `<a class="tag" href="#/role/${roleSlug(x.role)}">${esc(x.role.name)} · ${esc(x.ref.level)}</a>`
       )
       .join("");
-    rolesEl.querySelectorAll("a.tag").forEach((a) => {
-      a.addEventListener("click", (e) => {
-        e.preventDefault();
-        go(a.getAttribute("href").replace(/^#\//, ""));
-      });
-    });
+    wireInternalLinks(rolesEl);
   }
 }
 
@@ -249,13 +402,32 @@ function renderMatrix() {
   });
   html += "</tbody></table>";
   wrap.innerHTML = html;
+  wireInternalLinks(wrap);
+}
 
-  wrap.querySelectorAll("a").forEach((a) => {
-    a.addEventListener("click", (e) => {
-      e.preventDefault();
-      go(a.getAttribute("href").replace(/^#\//, ""));
-    });
+// ---------- render: profiles x knowledge areas matrix ----------
+function renderKAMatrix() {
+  const wrap = document.getElementById("kamatrix-wrap");
+  if (!wrap) return;
+  let html = '<table class="matrix-table"><thead><tr><th class="matrix-corner"></th>';
+  ROLES.forEach((r) => {
+    html += `<th><a href="#/role/${roleSlug(r)}" title="${esc(r.name)}">${esc(ROLE_CODE[r.name] || r.name.slice(0, 3).toUpperCase())}</a></th>`;
   });
+  html += "</tr></thead><tbody>";
+  KA_SORTED.forEach((a) => {
+    const b = baselineOf(a.id);
+    html += `<tr class="${b ? "row-trans" : ""}"><td class="matrix-rowlabel"><a href="#/ka/${a.id.toLowerCase()}" title="${esc(a.name)}"><span class="matrix-sid">${esc(a.id)}</span>${esc(a.name)}</a>${b ? " " + baselineTag(b) : ""}</td>`;
+    ROLES.forEach((r) => {
+      const ref = roleKAs(r).find((m) => m.id === a.id);
+      html += ref
+        ? `<td class="matrix-cell l${kaLevelNum(ref.level)}" title="${esc(r.name)} — ${esc(a.name)}: L${kaLevelNum(ref.level)} ${esc(ref.level)}">${kaLevelNum(ref.level)}</td>`
+        : '<td class="matrix-cell matrix-empty"></td>';
+    });
+    html += "</tr>";
+  });
+  html += "</tbody></table>";
+  wrap.innerHTML = html;
+  wireInternalLinks(wrap);
 }
 
 // ---------- view switching ----------
@@ -265,15 +437,19 @@ const VIEW_IDS = {
   "role-detail": "view-role-detail",
   skills: "view-skills",
   "skill-detail": "view-skill-detail",
+  kas: "view-kas",
+  "ka-detail": "view-ka-detail",
   matrix: "view-matrix",
+  kamatrix: "view-kamatrix",
   features: "view-features",
 };
 
-function showView(key) {
-  Object.values(VIEW_IDS).forEach((id) => document.getElementById(id).classList.remove("active"));
-  document.getElementById(VIEW_IDS[key]).classList.add("active");
+function showView(key, navOverride) {
+  Object.values(VIEW_IDS).forEach((id) => { const v = document.getElementById(id); if (v) v.classList.remove("active"); });
+  const view = document.getElementById(VIEW_IDS[key]) || document.getElementById("view-home");
+  view.classList.add("active");
 
-  const navKey = key === "role-detail" ? "roles" : key === "skill-detail" ? "skills" : key;
+  const navKey = navOverride || (key === "role-detail" ? "roles" : key === "skill-detail" ? "skills" : key === "ka-detail" ? "kas" : key);
   document.querySelectorAll(".nav-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.view === navKey);
   });
@@ -311,6 +487,23 @@ function router() {
     showView("skill-detail");
     return;
   }
+  if (parts[0] === "kas") {
+    const kaSearch = document.getElementById("ka-search");
+    renderKAList(kaSearch ? kaSearch.value : "");
+    showView("kas");
+    return;
+  }
+  if (parts[0] === "ka" && parts[1]) {
+    const from = parts[2] === "from" ? parts[3] : null;
+    renderKADetail(parts[1], from);
+    showView("ka-detail", from && findRole(from) ? "roles" : null);
+    return;
+  }
+  if (parts[0] === "kamatrix") {
+    renderKAMatrix();
+    showView("kamatrix");
+    return;
+  }
   if (parts[0] === "matrix") {
     renderMatrix();
     showView("matrix");
@@ -328,10 +521,13 @@ document.querySelectorAll(".nav-btn").forEach((btn) => {
   btn.addEventListener("click", () => go(btn.dataset.view === "home" ? "" : btn.dataset.view));
 });
 document.querySelectorAll("[data-nav]").forEach((btn) => {
+  if (btn.id === "ka-back") return; // handled per render
   btn.addEventListener("click", () => go(btn.dataset.nav));
 });
 document.getElementById("role-search").addEventListener("input", (e) => renderRoleGrid(e.target.value));
 document.getElementById("skill-search").addEventListener("input", (e) => renderSkillGrid(e.target.value));
+const kaSearchEl = document.getElementById("ka-search");
+if (kaSearchEl) kaSearchEl.addEventListener("input", (e) => renderKAList(e.target.value));
 
 window.addEventListener("hashchange", () => {
   window.scrollTo(0, 0);
@@ -340,5 +536,6 @@ window.addEventListener("hashchange", () => {
 window.addEventListener("DOMContentLoaded", () => {
   renderRoleGrid("");
   renderSkillGrid("");
+  renderKAList("");
   router();
 });

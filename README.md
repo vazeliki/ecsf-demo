@@ -1,8 +1,9 @@
 # ECSF 2.0
 
-A demo website for the ECSF 2.0: ECSF profiles and skill areas,
-each skill area evolves across four proficiency levels, with tasks and skill
-areas cross-linked in both directions.
+A demo website for the ECSF 2.0: ECSF profiles, skill areas and knowledge areas.
+Each skill area evolves across four proficiency levels; each knowledge area has a
+short definition and indicative knowledge items. Profiles, tasks, skill areas and
+knowledge areas are cross-linked in both directions.
 
 ## File structure
 
@@ -10,28 +11,33 @@ areas cross-linked in both directions.
 .
 ├── index.html          # page shell, nav, all view containers
 ├── assets/
-│   ├── styles.css        # your styling (unchanged, +1 small mobile breakpoint)
-│   ├── data.js              # your role/skill data (unchanged)
-│   └── app.js                  # rendering + hash routing (rebuilt to match)
+│   ├── styles.css      # styling (+ knowledge-area styles at the end)
+│   ├── data.js         # profiles, tasks and skill areas, generated from the workbooks
+│   ├── ka-data.js      # knowledge-area data, generated from the KA workbook
+│   └── app.js          # rendering + hash routing
+├── tools/
+│   ├── build\_data.py   # regenerates assets/data.js from the Tasks and Skill Areas workbooks
+│   └── build\_ka.py     # regenerates assets/ka-data.js from the Knowledge Areas workbook
 └── README.md
 ```
 
 ## Pages
 
-- **Home** (`#/`) — hero, "how this works" cards, proficiency-level legend
-- **ECSF Profiles** (`#/roles`) — searchable grid of all 12 profiles
-- **Profile overview** (`#/role/<slug>`) — tasks + skill areas (with that role's
-  level in each one), links through to each skill area
-- **Skill Areas** (`#/skills`) — searchable grid of all 22 skill areas
-- **Skill areas level progression** (`#/skill/<id>`) — L1–L4 proficiency progression, plus every
-  role that uses this skill and at what level
-- **Skill Areas Matrix** (`#/matrix`) — every profile against every skill area
-- **Key Features** (`#/features`) — how levels, target levels and the task-to-skill-area mapping work
+* **Home** (`#/`)
+* **ECSF Profiles** (`#/roles`) — searchable grid of all 12 profiles
+* **Profile overview** (`#/role/<slug>`) — tasks, skill areas (with target level) and
+knowledge areas (listed under the skill areas), each with the profile's target level: Basic, Applied or Advanced
+* **Skill Areas** (`#/skills`) and **Skill area progression** (`#/skill/<id>`)
+* **Knowledge Areas** (`#/kas`) — searchable grid of all knowledge areas, in KA order
+* **Knowledge area** (`#/ka/<id>`) — definition, the three levels with their indicative knowledge items,
+and the profiles that need it with their target level.
+Opened from a profile (`#/ka/<id>/from/<role-slug>`), the back link returns to that profile.
+* **Skill Areas Matrix** (`#/matrix`)
+* **Key Features** (`#/features`)
+
+## 
 
 
-## Local preview
 
-```bash
-python3 -m http.server 8000
-```
-then open `http://localhost:8000`.
+
+

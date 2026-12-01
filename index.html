@@ -4,8 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>ECSF 2.0 - Demo</title>
-<meta name="description" content="Updated ECSF profiles, tasks, skill areas and proficiency levels." />
-<link rel="stylesheet" href="assets/styles.css" />
+<meta name="description" content="Updated ECSF profiles, tasks, skill areas, knowledge areas and proficiency levels." />
+<link rel="stylesheet" href="assets/styles.css?v=ka8" />
 </head>
 <body>
 
@@ -21,25 +21,35 @@
     <button class="nav-btn" data-view="features">Key Features</button>
     <button class="nav-btn" data-view="roles">ECSF Profiles</button>
     <button class="nav-btn" data-view="skills">Skill Areas</button>
+    <button class="nav-btn" data-view="kas">Knowledge Areas</button>
     <button class="nav-btn" data-view="matrix">Profiles × Skill Areas</button>
+    <button class="nav-btn" data-view="kamatrix">Profiles × Knowledge Areas</button>
   </nav>
 </div>
 
 <main>
 
   <!-- ================= HOME ================= -->
-  <section id="view-home" class="view">
+  <section id="view-home" class="view active">
     <div class="home-simple">
       <img src="assets/images/ecsf-logo.svg" alt="European Cybersecurity Skills Framework (ECSF)" class="home-logo" />
 
       <p class="home-text">
-        This is a demonstration of how ECSF 2.0 will look like.
+        This demo shows what ECSF 2.0, the revised European Cybersecurity Skills Framework, will look like.
       </p>
       <p class="home-text">
-        The 12 ECSF profiles have been revised and updated. This demo presents the revised tasks and their associated skill areas. By clicking on each skill area, users can see how the corresponding skill is expected to evolve across different proficiency levels.
+        The 12 ECSF profiles have been revised and updated. Each profile is now described by three building blocks:
+      </p>
+      <ul class="home-text home-list">
+        <li><strong>Tasks:</strong> what a fully proficient practitioner of the profile does.</li>
+        <li><strong>Skill areas:</strong> the skills those tasks require, each described at four proficiency levels (L1–L4).</li>
+        <li><strong>Knowledge areas:</strong> the knowledge the profile needs, each described at three levels (L1 Basic, L2 Applied, L3 Advanced), with indicative knowledge items.</li>
+      </ul>
+      <p class="home-text">
+        For every skill area and knowledge area mapped to a profile, a target level is set. It is the level expected of a fully proficient practitioner, not an entry requirement. For example, the CISO profile has Governance &amp; Strategy at L4: a junior CISO may start at L1 or L2 and develop towards L4 over time.
       </p>
       <p class="home-text">
-        For each skill area mapped to an ECSF profile, a target proficiency level is also assigned. This represents the level expected of a fully proficient practitioner of that profile. For example, the CISO profile is assigned Governance &amp; Strategy at Level 4. This does not imply that every CISO must start at Level 4; a more junior CISO may naturally begin at Level 1 or 2 and progressively develop towards the target Level 4.
+        Select a profile to see its tasks, skill areas and knowledge areas, or select any skill area or knowledge area to see how it progresses across its levels. The <a href="#/features">Key Features</a> page explains how the levels and mappings work.
       </p>
 
       <button class="primary home-cta" data-nav="roles">Explore the ECSF profiles</button>
@@ -51,7 +61,7 @@
     <div class="section-head">
       <div>
         <h2>ECSF Profiles</h2>
-        <p class="muted">Select a profile to view its tasks, skill areas and target levels. </p>
+        <p class="muted">Select a profile to view its tasks, skill areas, target levels and knowledge areas.</p>
         <p class="search-note" id="role-search-note"></p>
       </div>
       <div class="search-wrap">
@@ -90,9 +100,15 @@
         <h3>Tasks</h3>
         <ul class="task-list" id="role-detail-tasks"></ul>
       </div>
-      <div class="panel">
-        <h3>Skill areas</h3>
-        <div class="skill-map" id="role-detail-skills"></div>
+      <div class="side-col">
+        <div class="panel">
+          <h3>Skill areas</h3>
+          <div class="skill-map" id="role-detail-skills"></div>
+        </div>
+        <div class="panel" id="role-detail-ka-panel">
+          <h3>Knowledge areas</h3>
+          <div class="skill-map" id="role-detail-kas"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -130,6 +146,40 @@
     </div>
   </section>
 
+  <!-- ================= KNOWLEDGE AREAS LIST ================= -->
+  <section id="view-kas" class="view">
+    <div class="section-head">
+      <div>
+        <h2>Knowledge areas</h2>
+        <p class="muted">Select a knowledge area to see its three knowledge levels and the profiles that need it.</p>
+      </div>
+      <div class="search-wrap">
+        <input type="text" id="ka-search" placeholder="Search knowledge areas and levels…" />
+      </div>
+    </div>
+    <div class="skill-grid" id="ka-list"></div>
+  </section>
+
+  <!-- ================= KNOWLEDGE AREA DETAIL ================= -->
+  <section id="view-ka-detail" class="view">
+    <button class="back" id="ka-back" data-nav="kas">&larr; Back to knowledge areas</button>
+    <div class="detail-hero">
+      <p class="eyebrow" id="ka-detail-eyebrow">Knowledge area</p>
+      <h2 id="ka-detail-title"></h2>
+      <p class="muted" id="ka-detail-desc" style="margin-top:10px;font-size:15px;"></p>
+    </div>
+    <p class="trans-note" id="ka-detail-baseline" style="display:none"></p>
+    <p class="ka-note" id="ka-detail-note" style="display:none"></p>
+    <div class="panel">
+      <h3>Level progression</h3>
+      <div class="progression" id="ka-detail-levels"></div>
+    </div>
+    <div class="skill-roles">
+      <h3>ECSF Profiles that need this knowledge area</h3>
+      <div id="ka-detail-roles"></div>
+    </div>
+  </section>
+
   <!-- ================= PROFILES AND SKILL AREAS ================= -->
   <section id="view-matrix" class="view">
     <div class="section-head">
@@ -150,12 +200,31 @@
     <div class="matrix-wrap" id="matrix-wrap"></div>
   </section>
 
+  <!-- ================= PROFILES AND KNOWLEDGE AREAS ================= -->
+  <section id="view-kamatrix" class="view">
+    <div class="section-head">
+      <div>
+        <h2>Profiles × Knowledge Areas</h2>
+        <p class="muted">This matrix shows the knowledge areas each ECSF profile needs and the target level for each. Click a profile or knowledge area to open it.</p>
+      </div>
+    </div>
+    <div class="matrix-legend">
+      <span>Knowledge level</span>
+      <span class="level l1">L1</span><span>Basic</span>
+      <span class="level l2">L2</span><span>Applied</span>
+      <span class="level l3">L3</span><span>Advanced</span>
+      <span class="matrix-legend-note">Blank = not applicable</span>
+      <span class="matrix-legend-note"><span class="trans-tag">transversal</span> = every profile needs it at least at L1</span>
+    </div>
+    <div class="matrix-wrap" id="kamatrix-wrap"></div>
+  </section>
+
   <!-- ================= KEY FEATURES ================= -->
   <section id="view-features" class="view">
     <div class="section-head">
       <div>
         <h2>Key Features</h2>
-        <p class="muted">The principles behind ECSF 2.0: How progression levels work, what target levels mean, and how tasks and skill areas are mapped to profiles.</p>
+        <p class="muted">The key features behind ECSF 2.0: How skill and knowledge levels progress, what target levels mean, and how tasks and skill areas are mapped to profiles.</p>
       </div>
     </div>
     <ol class="feature-list">
@@ -175,19 +244,35 @@
       <li class="feature">
         <span class="feature-num">02</span>
         <div>
-          <h3>How levels progress</h3>
-          <p>Level descriptions are proficiency statements, not lists of profile tasks. Where they give examples, the examples illustrate the level and are not exhaustive.</p>
+          <h3>Knowledge area progression levels</h3>
+          <p>Each knowledge area is described at three levels, from understanding the area, to using it in practice, to being able to judge, shape and improve it:</p>
+          <div class="feature-levels" id="feature-ka-levels"></div>
         </div>
       </li>
       <li class="feature">
         <span class="feature-num">03</span>
         <div>
-          <h3>Profile levels are target levels</h3>
-          <p>The level shown for a profile in a skill area is the target level for a fully proficient practitioner of that profile. It isn't an entry requirement, and it isn't a maximum. A low level in a skill area outside the profile's core (for example L1) means the profile needs foundational proficiency in that area; it doesn't mean the practitioner is junior.</p>
+          <h3>Knowledge levels are cumulative</h3>
+          <p>To move to a higher level, the learner must already master the knowledge of the level below. Progressing to the next level then means two things: first, deepening the knowledge items already learned, so that they are used more independently, in more complex situations and with more judgement; and second, learning new knowledge items that only become relevant at that level, where the area requires it. The knowledge items listed for a level are therefore what that level adds; the items of the lower levels remain part of it, at the depth and breadth the level describes.</p>
         </div>
       </li>
       <li class="feature">
         <span class="feature-num">04</span>
+        <div>
+          <h3>Knowledge levels progress in depth and breadth</h3>
+          <p>Knowledge level progression takes two forms (often combined). In depth, the same knowledge items are mastered more thoroughly. In breadth, they are extended to a wider scope, such as more platforms, technologies, environments, frameworks, jurisdictions or sectors. For example, a junior Cyber Incident Responder may need the security features of one operating system at Applied level, while an advanced Incident Responder needs them across several operating systems.</p>
+        </div>
+      </li>
+      <li class="feature">
+        <span class="feature-num">05</span>
+        <div>
+          <h3>Profile levels are target levels</h3>
+          <p>The level shown for a profile in a skill area is the target level for a fully proficient practitioner of that profile. It isn't an entry requirement, and it isn't a maximum. A low level in a skill area outside the profile's core (for example L1) means the profile needs foundational proficiency in that area; it doesn't mean the practitioner is junior.</p>
+          <p style="margin-top:10px">The same applies to knowledge areas: the level shown for each knowledge area is the target level, the level of knowledge sufficient for a fully proficient professional to perform all the tasks of the profile independently and to the expected standard.</p>
+        </div>
+      </li>
+      <li class="feature">
+        <span class="feature-num">06</span>
         <div>
           <h3>How tasks are written</h3>
           <ul class="feature-points">
@@ -197,7 +282,7 @@
         </div>
       </li>
       <li class="feature">
-        <span class="feature-num">05</span>
+        <span class="feature-num">07</span>
         <div>
           <h3>How a profile's skill areas and levels are derived</h3>
           <p>A profile includes a skill area only if at least one of its tasks is mapped to that skill area.</p>
@@ -208,21 +293,22 @@
         </div>
       </li>
       <li class="feature">
-        <span class="feature-num">06</span>
+        <span class="feature-num">08</span>
         <div>
           <h3>Transversal skill areas</h3>
           <p>S22 AI Literacy &amp; Secure AI Use is a transversal skill area. Its profile levels are set directly, based on how each profile uses AI in its work.</p>
+          <p style="margin-top:10px">Some knowledge areas are also transversal <span class="trans-tag">transversal</span>: every profile needs them at least at level 1 (Basic).</p>
         </div>
       </li>
       <li class="feature">
-        <span class="feature-num">07</span>
+        <span class="feature-num">09</span>
         <div>
           <h3>Skill area mapping to tasks</h3>
           <p>A skill area is only mapped to a task where this skill is a real working requirement of the profile, and the level reflects the depth of the skill area the work needs. For example, Legal, Regulatory &amp; Compliance (S03) is only mapped to tasks where having legal skills is a real working requirement. General legal awareness, expected of almost all profiles, is not mapped.</p>
         </div>
       </li>
       <li class="feature">
-        <span class="feature-num">08</span>
+        <span class="feature-num">10</span>
         <div>
           <h3>No meaning in counts</h3>
           <p>The number of tasks per profile doesn't indicate the profile's size or importance.</p>
@@ -238,7 +324,8 @@
   <div>European Cybersecurity Skills Framework</div>
 </footer>
 
-<script src="assets/data.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/data.js?v=ka8"></script>
+<script src="assets/ka-data.js?v=ka8"></script>
+<script src="assets/app.js?v=ka8"></script>
 </body>
 </html>
