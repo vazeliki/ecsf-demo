@@ -98,7 +98,7 @@ const KA_LEVEL_TEXT = [
   { name: "Applied", headline: "Knows how to apply",
     text: "The learner has detailed knowledge of the area's methods, standards, tools and procedures and of how they are used in realistic, familiar situations. They know how results are interpreted, what the expected patterns are and when something deviates from them, and how the usual approach is adapted to the context." },
   { name: "Advanced", headline: "Knows how to choose, adapt and improve",
-    text: "The learner has in-depth, critical and broad knowledge of the area: alternative approaches and their strengths and limitations, the underlying rationale, how the area connects to related areas and to organisational goals, and how it is evolving. The knowledge extends across multiple contexts and is sufficient to evaluate existing approaches, design new ones and advise others in complex, unfamiliar or changing situations." },
+    text: "The learner has in-depth, critical and broad knowledge of the area: alternative approaches and their strengths and limitations, the underlying rationale, how the area connects to related areas and to organisational goals, and how it is evolving. The knowledge extends across multiple contexts and is sufficient to evaluate existing approaches, design new ones and advise others in complex, unfamiliar or changing situations. This level usually requires specialised study plus experience in the role." },
 ];
 (function fillKnowledgeFeature() {
   const box = document.getElementById("feature-ka-levels");
@@ -306,12 +306,11 @@ function renderKADetail(id, fromSlug) {
     .map((L) => {
       const lv = a.levels[L];
       if (!lv) return "";
-      const g = KA.guide.levels.find((x) => x.name === L);
       return `
         <div class="level-row ka-level-row">
           ${kaLevelTag(L)}
           <div>
-            <h3>${esc(L)}${g ? " · " + esc(g.headline) : ""}</h3>
+            <h3>${esc(L)}</h3>
             <p>${esc(lv.description)}</p>
             ${lv.items.length ? `<h4 class="ki-head">Indicative knowledge items</h4><ul class="ki-bullets">${lv.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}
           </div>
