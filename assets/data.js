@@ -2,10 +2,9 @@ window.ECSF_DATA = {
   "meta": {
     "title": "ECSF 2.0 Demo",
     "date": "09/12/2026",
-    "source": "tasks.xlsx, skills.xlsx",
+    "source": "ECSF2_Tasks_Dec2026_2.xlsx, ECSF2_SkillAreas_Dec2026_2.xlsx",
     "roleCount": 12,
-    "skillAreaCount": 22,
-    "profileSource": "ECSF2.0 - Full Review.xlsx"
+    "skillAreaCount": 24
   },
   "roles": [
     {
@@ -162,6 +161,16 @@ window.ECSF_DATA = {
           "id": "S22",
           "name": "AI Literacy & Secure AI Use",
           "level": "L4"
+        },
+        {
+          "id": "S23",
+          "name": "Cybersecurity Ethics & Professional Integrity",
+          "level": "L4"
+        },
+        {
+          "id": "S24",
+          "name": "Professional Judgement & Decision-Making",
+          "level": "L4"
         }
       ],
       "icon": "ciso",
@@ -299,6 +308,16 @@ window.ECSF_DATA = {
           "id": "S22",
           "name": "AI Literacy & Secure AI Use",
           "level": "L2"
+        },
+        {
+          "id": "S23",
+          "name": "Cybersecurity Ethics & Professional Integrity",
+          "level": "L3"
+        },
+        {
+          "id": "S24",
+          "name": "Professional Judgement & Decision-Making",
+          "level": "L2"
         }
       ],
       "icon": "auditor",
@@ -392,6 +411,16 @@ window.ECSF_DATA = {
           "id": "S22",
           "name": "AI Literacy & Secure AI Use",
           "level": "L2"
+        },
+        {
+          "id": "S23",
+          "name": "Cybersecurity Ethics & Professional Integrity",
+          "level": "L3"
+        },
+        {
+          "id": "S24",
+          "name": "Professional Judgement & Decision-Making",
+          "level": "L3"
         }
       ],
       "icon": "pentester",
@@ -459,6 +488,11 @@ window.ECSF_DATA = {
           "id": "10",
           "text": "Communicate incident status, impact and remediation progress to affected stakeholders throughout the response process, translating technical detail into terms that convey business impact.",
           "skill": "S16"
+        },
+        {
+          "id": "11",
+          "text": "Monitor security events and alerts from systems, networks and services to detect potential cybersecurity incidents, and escalate them for triage and response.",
+          "skill": "S08"
         }
       ],
       "skills": [
@@ -511,6 +545,16 @@ window.ECSF_DATA = {
           "id": "S22",
           "name": "AI Literacy & Secure AI Use",
           "level": "L2"
+        },
+        {
+          "id": "S23",
+          "name": "Cybersecurity Ethics & Professional Integrity",
+          "level": "L2"
+        },
+        {
+          "id": "S24",
+          "name": "Professional Judgement & Decision-Making",
+          "level": "L3"
         }
       ],
       "icon": "incident-reponder",
@@ -626,6 +670,16 @@ window.ECSF_DATA = {
           "id": "S22",
           "name": "AI Literacy & Secure AI Use",
           "level": "L3"
+        },
+        {
+          "id": "S23",
+          "name": "Cybersecurity Ethics & Professional Integrity",
+          "level": "L2"
+        },
+        {
+          "id": "S24",
+          "name": "Professional Judgement & Decision-Making",
+          "level": "L2"
         }
       ],
       "icon": "architect",
@@ -753,6 +807,16 @@ window.ECSF_DATA = {
           "id": "S22",
           "name": "AI Literacy & Secure AI Use",
           "level": "L3"
+        },
+        {
+          "id": "S23",
+          "name": "Cybersecurity Ethics & Professional Integrity",
+          "level": "L3"
+        },
+        {
+          "id": "S24",
+          "name": "Professional Judgement & Decision-Making",
+          "level": "L2"
         }
       ],
       "icon": "dpo",
@@ -865,6 +929,16 @@ window.ECSF_DATA = {
           "id": "S22",
           "name": "AI Literacy & Secure AI Use",
           "level": "L2"
+        },
+        {
+          "id": "S23",
+          "name": "Cybersecurity Ethics & Professional Integrity",
+          "level": "L3"
+        },
+        {
+          "id": "S24",
+          "name": "Professional Judgement & Decision-Making",
+          "level": "L3"
         }
       ],
       "icon": "forensics-analyst",
@@ -953,6 +1027,16 @@ window.ECSF_DATA = {
           "id": "S22",
           "name": "AI Literacy & Secure AI Use",
           "level": "L2"
+        },
+        {
+          "id": "S23",
+          "name": "Cybersecurity Ethics & Professional Integrity",
+          "level": "L2"
+        },
+        {
+          "id": "S24",
+          "name": "Professional Judgement & Decision-Making",
+          "level": "L3"
         }
       ],
       "icon": "cti-specialist",
@@ -1044,6 +1128,16 @@ window.ECSF_DATA = {
           "id": "S22",
           "name": "AI Literacy & Secure AI Use",
           "level": "L3"
+        },
+        {
+          "id": "S23",
+          "name": "Cybersecurity Ethics & Professional Integrity",
+          "level": "L3"
+        },
+        {
+          "id": "S24",
+          "name": "Professional Judgement & Decision-Making",
+          "level": "L2"
         }
       ],
       "icon": "researcher",
@@ -1160,6 +1254,16 @@ window.ECSF_DATA = {
           "id": "S22",
           "name": "AI Literacy & Secure AI Use",
           "level": "L2"
+        },
+        {
+          "id": "S23",
+          "name": "Cybersecurity Ethics & Professional Integrity",
+          "level": "L2"
+        },
+        {
+          "id": "S24",
+          "name": "Professional Judgement & Decision-Making",
+          "level": "L2"
         }
       ],
       "icon": "implementer",
@@ -1240,6 +1344,16 @@ window.ECSF_DATA = {
           "id": "S22",
           "name": "AI Literacy & Secure AI Use",
           "level": "L3"
+        },
+        {
+          "id": "S23",
+          "name": "Cybersecurity Ethics & Professional Integrity",
+          "level": "L3"
+        },
+        {
+          "id": "S24",
+          "name": "Professional Judgement & Decision-Making",
+          "level": "L2"
         }
       ],
       "icon": "educator",
@@ -1352,6 +1466,16 @@ window.ECSF_DATA = {
         {
           "id": "S22",
           "name": "AI Literacy & Secure AI Use",
+          "level": "L3"
+        },
+        {
+          "id": "S23",
+          "name": "Cybersecurity Ethics & Professional Integrity",
+          "level": "L2"
+        },
+        {
+          "id": "S24",
+          "name": "Professional Judgement & Decision-Making",
           "level": "L3"
         }
       ],
@@ -1665,7 +1789,7 @@ window.ECSF_DATA = {
         },
         "L3": {
           "name": "Advanced",
-          "description": "Leads a research project end to end, defines the research questions and approach, selects and applies frameworks, methods and tools, builds and tests proofs of concept, ensures the validity and reproducibility of results, and synthesises results across studies, following applicable research ethics and responsible disclosure practices."
+          "description": "Leads a research project end to end, defines the research questions and approach, selects and applies frameworks, methods and tools, builds and tests proofs of concept, ensures the validity and reproducibility of results, and synthesises results across studies."
         },
         "L4": {
           "name": "Strategic / Expert",
@@ -1707,7 +1831,7 @@ window.ECSF_DATA = {
         },
         "L2": {
           "name": "Practitioner",
-          "description": "Independently writes the complete report for a single case or engagement, ready for delivery without rework, distinguishing established facts from assumptions and supporting each finding with evidence."
+          "description": "Independently writes the complete report for a single case or engagement, ready for delivery without rework, supporting each finding with evidence."
         },
         "L3": {
           "name": "Advanced",
@@ -1734,7 +1858,7 @@ window.ECSF_DATA = {
         },
         "L3": {
           "name": "Advanced",
-          "description": "Communicates progress, findings and risk severity to stakeholders, translating technical detail and risk into terms a non-technical audience can act on, and keeps communication clear, accurate and timely under pressure, including during incidents and crises."
+          "description": "Communicates progress, findings and risk severity to stakeholders, translating technical detail and risk into terms a non-technical audience can act on, and keeps communication clear, accurate and timely."
         },
         "L4": {
           "name": "Strategic / Expert",
@@ -1879,9 +2003,57 @@ window.ECSF_DATA = {
           "description": "Sets enterprise-wide expectations for safe and responsible AI use, owns the AI-literacy strategy and its integration into culture, and represents the organisation's AI posture to senior management, regulators and external stakeholders."
         }
       }
+    },
+    {
+      "id": "S23",
+      "name": "Cybersecurity Ethics & Professional Integrity",
+      "description": "Using cybersecurity knowledge, tools and privileged access responsibly, and handling vulnerabilities, incidents and personal data with integrity and proportionality.",
+      "levels": {
+        "L1": {
+          "name": "Foundational",
+          "description": "Uses access, tools and sensitive information only within their authorisation, keeps confidential the vulnerabilities, incidents and personal data they come across, and escalates suspected misuse."
+        },
+        "L2": {
+          "name": "Practitioner",
+          "description": "Independently applies ethical principles in their own work, limiting access to and use of personal data to what the task requires, reporting findings and incidents honestly, and recognising dual-use risks and conflicts of interest."
+        },
+        "L3": {
+          "name": "Advanced",
+          "description": "Advises others on ethical dilemmas within a cybersecurity domain, such as vulnerability disclosure or the proportionality of monitoring and investigation, and builds ethical considerations into procedures and practice."
+        },
+        "L4": {
+          "name": "Strategic / Expert",
+          "description": "Defines the ethical framework for cybersecurity work across the entity, including the policies that govern sensitive practices such as vulnerability disclosure and monitoring, embeds it in the cybersecurity culture, and oversees how ethical concerns and breaches are raised and resolved."
+        }
+      }
+    },
+    {
+      "id": "S24",
+      "name": "Professional Judgement & Decision-Making",
+      "description": "Critically evaluating information and outputs, including those generated by tools and AI, before relying on them, and making sound, timely decisions under uncertainty and time pressure.",
+      "levels": {
+        "L1": {
+          "name": "Foundational",
+          "description": "Checks their own work and tool outputs against defined criteria before passing them on, and escalates results that look inconsistent or uncertain, including when under time pressure."
+        },
+        "L2": {
+          "name": "Practitioner",
+          "description": "Independently validates information and outputs, including automated and AI-generated results, distinguishes established facts from assumptions, and makes sound decisions within their own role when information is incomplete or time is short."
+        },
+        "L3": {
+          "name": "Advanced",
+          "description": "Makes and justifies high-impact decisions within a cybersecurity domain under uncertainty and time pressure, challenges the assumptions and conclusions of others, and defines the validation checks others apply."
+        },
+        "L4": {
+          "name": "Strategic / Expert",
+          "description": "Makes or directs critical decisions for the entity in high-pressure situations such as major incidents, weighing incomplete evidence against business, legal and ethical considerations, and sets expectations for how cybersecurity decisions are validated and justified."
+        }
+      }
     }
   ],
   "transversal": [
-    "S22"
+    "S22",
+    "S23",
+    "S24"
   ]
 };

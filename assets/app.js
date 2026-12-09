@@ -341,7 +341,8 @@ function renderSkillDetail(id) {
   document.getElementById("skill-detail-eyebrow").innerHTML = esc(skill.id + " · Skill area") + (isTransversal(skill.id) ? " " + transTag() : "");
   const transNote = document.getElementById("skill-detail-trans");
   transNote.style.display = isTransversal(skill.id) ? "" : "none";
-  transNote.innerHTML = `<strong>Transversal skill area.</strong> Profile levels are set directly, based on how each profile uses AI in its work. They are not derived from tasks.`;
+  const TRANS_BASIS = { S22: "how each profile uses AI in its work" };
+  transNote.innerHTML = `<strong>Transversal skill area.</strong> Profile levels are set directly${TRANS_BASIS[skill.id] ? ", based on " + TRANS_BASIS[skill.id] : " for every profile"}. They are not derived from tasks.`;
 
   document.getElementById("skill-detail-levels").innerHTML = LEVEL_ORDER
     .map((lvl) => {
